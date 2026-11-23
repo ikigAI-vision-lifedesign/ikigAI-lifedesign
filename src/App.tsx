@@ -7,7 +7,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import { enableDemo, disableDemo } from "./demo/demoData";
+import { enableDemo, disableDemo, currentDemoKey } from "./demo/demoData";
 import LanguageSelectPage from "./pages/LanguageSelectPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -56,11 +56,47 @@ const DemoBootstrap: React.FC = () => {
   return null;
 };
 
+// デモ中だけ画面右上に出す透かしバッジ（Demo-Vision / Demo-Life）。
+// 本番(非デモ)では何も表示しない。クリックは透過（pointer-events:none）。
+const DemoWatermark: React.FC = () => {
+  useLocation(); // ページ遷移のたびに再評価
+  const key = currentDemoKey();
+  if (!key) return null;
+  const label = key === "life" ? "Demo-Life" : "Demo-Vision";
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        top: "12px",
+        right: "12px",
+        zIndex: 2147483647,
+        pointerEvents: "none",
+        background: "rgba(20,20,20,0.6)",
+        color: "#ffffff",
+        fontFamily: '"Mulish", "Helvetica Neue", Arial, sans-serif',
+        fontWeight: 800,
+        fontSize: "0.82rem",
+        letterSpacing: "0.06em",
+        padding: "7px 14px",
+        borderRadius: "999px",
+        border: "1.5px solid rgba(255,255,255,0.6)",
+        boxShadow: "0 2px 10px rgba(0,0,0,0.3)",
+        textTransform: "uppercase",
+        userSelect: "none",
+      }}
+    >
+      {label}
+    </div>
+  );
+};
+
 const App: React.FC = () => {
   return (
     <Router>
       <ScrollToTop />
       <DemoBootstrap />
+      <DemoWatermark />
       <Routes>
         {/* 🔥 最初はホーム */}
         <Route path="/" element={<HomePage />} />
