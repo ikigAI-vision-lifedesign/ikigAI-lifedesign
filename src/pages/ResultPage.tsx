@@ -9,6 +9,7 @@ import bottomBanner from "../assets/footer.webp";
 import ikigaiLogo from "../assets/ikigai-logo.png";
 import { theme } from "../theme";
 import { postToGas, extractDriveFileId } from "../config";
+import { isDemoMode } from "../demo/demoData";
 
 // 画像を読み込む（CORS許可時は crossOrigin anonymous で canvas 汚染を防ぐ）
 const loadImage = (src: string, crossOrigin = false) =>
@@ -210,6 +211,12 @@ const ResultPage: React.FC = () => {
 
     if (selectedRating === null) {
       alert(t("result.feedback.selectRatingAlert"));
+      return;
+    }
+
+    // デモモード：実バックエンドに送らず、完了表示だけ出す（台帳を汚さない）
+    if (isDemoMode()) {
+      setIsFeedbackSubmitted(true);
       return;
     }
 

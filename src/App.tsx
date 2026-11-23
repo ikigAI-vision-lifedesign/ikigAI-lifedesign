@@ -1,5 +1,13 @@
 import React, { useEffect } from "react";
-import { HashRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import {
+  HashRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+import { enableDemo, disableDemo } from "./demo/demoData";
 import LanguageSelectPage from "./pages/LanguageSelectPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -23,10 +31,32 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+// デモモードの起動／解除（URLの ?demo=1 / ?demo=0 を見る）。
+// #/?demo=1 … ゆかちゃんデータを投入してログインを飛ばし導入ページへ。
+// #/?demo=0 … デモ解除してホームへ。
+const DemoBootstrap: React.FC = () => {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const demo = params.get("demo");
+    if (demo === "1") {
+      enableDemo();
+      navigate("/intro", { replace: true });
+    } else if (demo === "0") {
+      disableDemo();
+      navigate("/", { replace: true });
+    }
+    // 初回マウント時のみ判定
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+};
+
 const App: React.FC = () => {
   return (
     <Router>
       <ScrollToTop />
+      <DemoBootstrap />
       <Routes>
         {/* 🔥 最初はホーム */}
         <Route path="/" element={<HomePage />} />
