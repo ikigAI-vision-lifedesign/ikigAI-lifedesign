@@ -63,6 +63,15 @@ const DemoWatermark: React.FC = () => {
   useLocation(); // ページ遷移のたびに再評価
   const navigate = useNavigate();
   const key = currentDemoKey();
+
+  // タブのタイトルにもデモ種別を反映（AI VisionBoard → DEMO-VISION｜AI VisionBoard）
+  useEffect(() => {
+    const base = "AI VisionBoard";
+    if (key === "vision") document.title = `DEMO-VISION｜${base}`;
+    else if (key === "life") document.title = `DEMO-LIFE｜${base}`;
+    else document.title = base;
+  }, [key]);
+
   if (!key) return null;
   const next = key === "life" ? "vision" : "life";
   const label = key === "life" ? "Demo-Life" : "Demo-Vision";
