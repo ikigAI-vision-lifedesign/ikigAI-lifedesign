@@ -57,21 +57,33 @@ const DemoBootstrap: React.FC = () => {
 };
 
 // デモ中だけ画面右上に出す透かしバッジ（Demo-Vision / Demo-Life）。
-// 本番(非デモ)では何も表示しない。クリックは透過（pointer-events:none）。
+// タップするとパターン（vision ⇄ life）を切り替えてスタートページから開始。
+// 本番(非デモ)では何も表示しない。
 const DemoWatermark: React.FC = () => {
   useLocation(); // ページ遷移のたびに再評価
+  const navigate = useNavigate();
   const key = currentDemoKey();
   if (!key) return null;
+  const next = key === "life" ? "vision" : "life";
   const label = key === "life" ? "Demo-Life" : "Demo-Vision";
+  const handleToggle = () => {
+    // もう一方のパターンに切り替えて、スタートページから始め直す
+    enableDemo(next);
+    navigate("/", { replace: true });
+  };
   return (
-    <div
-      aria-hidden="true"
+    <button
+      type="button"
+      onClick={handleToggle}
+      title={next === "life" ? "タップでDemo-Lifeに切替" : "タップでDemo-Visionに切替"}
       style={{
         position: "fixed",
         top: "12px",
         right: "12px",
         zIndex: 2147483647,
-        pointerEvents: "none",
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "6px",
         background: "rgba(20,20,20,0.6)",
         color: "#ffffff",
         fontFamily: '"Mulish", "Helvetica Neue", Arial, sans-serif',
@@ -84,10 +96,14 @@ const DemoWatermark: React.FC = () => {
         boxShadow: "0 2px 10px rgba(0,0,0,0.3)",
         textTransform: "uppercase",
         userSelect: "none",
+        cursor: "pointer",
       }}
     >
-      {label}
-    </div>
+      <span>{label}</span>
+      <span aria-hidden="true" style={{ fontSize: "0.9rem", opacity: 0.85 }}>
+        ⇄
+      </span>
+    </button>
   );
 };
 

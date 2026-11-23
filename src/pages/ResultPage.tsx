@@ -84,6 +84,21 @@ type StoredFormData = {
   email?: string;
 };
 
+// デモ用：生成画像に重ねる斜め「DEMO」透かし（SVGタイルを敷き詰める）
+const DEMO_WM_SVG = encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='130'>" +
+    "<text x='90' y='75' font-size='30' font-family='Arial, sans-serif' font-weight='bold' " +
+    "fill='rgba(255,255,255,0.55)' stroke='rgba(0,0,0,0.3)' stroke-width='1' " +
+    "text-anchor='middle' transform='rotate(-30 90 65)'>DEMO</text></svg>"
+);
+const demoImageOverlayStyle: React.CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  pointerEvents: "none",
+  backgroundImage: `url("data:image/svg+xml,${DEMO_WM_SVG}")`,
+  backgroundRepeat: "repeat",
+};
+
 const XIcon = () => (
   <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
     <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.4L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 17.9h1.7L8.3 4H6.5l11.3 15.9Z" />
@@ -380,24 +395,27 @@ const ResultPage: React.FC = () => {
             <div className="result-grid">
               {/* 左：生成画像（PCでは大きめ・固定表示） */}
               <div className="result-left">
-                <img
-                  src={generatedImageUrl}
-                  alt={t("result.generatedImageAlt")}
-                  onClick={() => setIsImageModalOpen(true)}
-                  className="result-img"
-                  style={{
-                    width: "100%",
-                    maxWidth: "420px",
-                    objectFit: "contain",
-                    display: "block",
-                    marginLeft: "auto",
-                    marginRight: "auto",
-                    cursor: "zoom-in",
-                    borderRadius: "18px",
-                    boxShadow: "0 12px 30px rgba(0,0,0,0.12)",
-                    backgroundColor: "#fff",
-                  }}
-                />
+                <div style={{ position: "relative", width: "100%", maxWidth: "420px", margin: "0 auto" }}>
+                  <img
+                    src={generatedImageUrl}
+                    alt={t("result.generatedImageAlt")}
+                    onClick={() => setIsImageModalOpen(true)}
+                    className="result-img"
+                    style={{
+                      width: "100%",
+                      objectFit: "contain",
+                      display: "block",
+                      cursor: "zoom-in",
+                      borderRadius: "18px",
+                      boxShadow: "0 12px 30px rgba(0,0,0,0.12)",
+                      backgroundColor: "#fff",
+                    }}
+                  />
+                  {/* デモ中：生成画像に斜めDEMO透かし */}
+                  {isDemoMode() && (
+                    <div aria-hidden="true" style={{ ...demoImageOverlayStyle, borderRadius: "18px" }} />
+                  )}
+                </div>
                 {/* PCのみ：画像の下に保存ボタン */}
                 <div className="save-desktop-wrap" style={{ marginTop: "16px" }}>
                   {saveButton}
@@ -952,6 +970,10 @@ const ResultPage: React.FC = () => {
                 borderRadius: "14px",
               }}
             />
+            {/* デモ中：拡大画像にも斜めDEMO透かし */}
+            {isDemoMode() && (
+              <div aria-hidden="true" style={{ ...demoImageOverlayStyle, borderRadius: "14px" }} />
+            )}
           </div>
         </div>
       )}
