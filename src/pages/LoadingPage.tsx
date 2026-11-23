@@ -8,7 +8,7 @@ import ScrollingBanner from "../components/ScrollingBanner";
 import bottomBanner from "../assets/footer.webp";
 import LoadingExperience from "../components/LoadingExperience";
 import { postToGas, clearToken, getGenId } from "../config";
-import { isDemoMode, DEMO_IMAGE_URL, DEMO_DRIVE_URL } from "../demo/demoData";
+import { isDemoMode, currentDemoResult } from "../demo/demoData";
 
 const STORAGE_KEY = "visionBoardFormData";
 const RESULT_IMAGE_KEY = "visionBoardGeneratedImageUrl";
@@ -126,10 +126,13 @@ const LoadingPage: React.FC = () => {
     // デモモード：生成（GAS）を呼ばず、ローディング演出を少し見せてから
     // 固定のボード画像を使って結果画面へ遷移する。
     if (isDemoMode()) {
+      const demo = currentDemoResult();
       const timer = setTimeout(() => {
         try {
-          localStorage.setItem(RESULT_IMAGE_KEY, DEMO_IMAGE_URL);
-          localStorage.setItem(RESULT_DRIVE_URL_KEY, DEMO_DRIVE_URL);
+          if (demo) {
+            localStorage.setItem(RESULT_IMAGE_KEY, demo.image);
+            localStorage.setItem(RESULT_DRIVE_URL_KEY, demo.driveUrl);
+          }
           localStorage.setItem(RESULT_GEN_ID_KEY, getGenId());
         } catch (e) {
           /* noop */

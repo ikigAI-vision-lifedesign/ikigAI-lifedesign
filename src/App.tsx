@@ -37,18 +37,21 @@ const ScrollToTop: React.FC = () => {
 const DemoBootstrap: React.FC = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const demo = params.get("demo");
   useEffect(() => {
-    const demo = params.get("demo");
-    if (demo === "1") {
-      enableDemo();
+    // demo パラメータが変わるたびに判定（同一タブでのパターン切り替えにも対応）
+    if (demo === "life") {
+      enableDemo("life");
+      navigate("/intro", { replace: true });
+    } else if (demo === "vision" || demo === "1") {
+      enableDemo("vision");
       navigate("/intro", { replace: true });
     } else if (demo === "0") {
       disableDemo();
       navigate("/", { replace: true });
     }
-    // 初回マウント時のみ判定
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [demo]);
   return null;
 };
 
