@@ -40,12 +40,13 @@ const DemoBootstrap: React.FC = () => {
   const demo = params.get("demo");
   useEffect(() => {
     // demo パラメータが変わるたびに判定（同一タブでのパターン切り替えにも対応）
+    // データを投入したら、スタートページ（ホーム）から始める。
     if (demo === "life") {
       enableDemo("life");
-      navigate("/intro", { replace: true });
+      navigate("/", { replace: true });
     } else if (demo === "vision" || demo === "1") {
       enableDemo("vision");
-      navigate("/intro", { replace: true });
+      navigate("/", { replace: true });
     } else if (demo === "0") {
       disableDemo();
       navigate("/", { replace: true });

@@ -13,7 +13,7 @@
 //   #/?demo=0      … デモ解除
 // ============================================================
 import yukaBoard from "../assets/demo/yuka-board.webp";
-import araiBoard from "../assets/demo/arai-board.webp";
+import yukaLifeBoard from "../assets/demo/yuka-life-board.webp";
 
 export const DEMO_FLAG_KEY = "vb_demo";
 
@@ -59,46 +59,46 @@ const VISION_FORM: Record<string, string> = {
 };
 
 // ------------------------------------------------------------
-// ② ライフデザイン重視（ikigAI_records 2026-10-08「新井 光」）
-//   ・ビジョン＋ライフデザイン（学び/仕事/住まい/結婚/子ども/老後）まで全項目回答
+// ② ライフデザイン重視（ikigAI_records 2026-10-15「麻生 祐香」＝ゆかちゃん・別エントリ）
+//   ・同じゆかちゃんが Step4（ライフデザイン）まで全項目回答した回。ビジョンも記入済み。
 //   ・★印：現行フォームで新設された必須項目で記録に無いため回答から補完したデモ値
 //   ・現行フォームで追加された一部項目（結婚の日常/価値観/役割分担/未来・介護3項目）は
 //     旧記録に無いため空欄＝結果画面では「—」表示
 // ------------------------------------------------------------
 const LIFE_FORM: Record<string, string> = {
   imageStyle: "水彩画風",
-  fullName: "新井　光",
-  email: "demo2@ikigai-vision.com", // デモ用ダミー
-  age: "32",
+  fullName: "麻生　祐香",
+  email: "demo@ikigai-vision.com", // デモ用ダミー
+  age: "27",
   gender: "女性",
-  hairAppearance: "茶色・前髪アリ・肩より少し下ぐらいの長さ",
-  favoriteColors: "黄色・ベージュ・水色",
-  charmPoints: "目の大きさ",
-  personality: "挑戦を恐れない", // ★補完
-  praisedFor: "集中力", // ★補完
-  favoriteFood: "美味しいご飯", // ★補完
-  mostWanted: "時間と場所の自由", // ★補完
+  hairAppearance: "ボブ、イエベ春",
+  favoriteColors: "エメラルドグリーン",
+  charmPoints: "笑顔、かわいい",
+  personality: "好奇心旺盛", // ★補完
+  praisedFor: "笑顔", // ★補完
+  favoriteFood: "パン", // ★補完
+  mostWanted: "自由な時間", // ★補完
   mbti: "",
-  selfExpression: "本当にやりたいことから目を背けない",
-  strengths: "集中力",
-  happyMoment: "美味しいご飯を食べた",
-  idealVision: "やりたいと思ったことに挑戦する\n家族みんなが幸せに",
+  selfExpression: "好奇心旺盛、サウナ、自然が好き",
+  strengths: "笑顔、くしゃっと笑う",
+  happyMoment: "穏やかに友達と過ごせたこと、心地いい人と話せること",
+  idealVision: "妊娠中1人子どもがいる、事業も成長して安定いる",
   // Step4：ライフデザイン（しっかり回答）
-  learnWant: "自分との向き合い方",
-  learnReason: "人生をよりよくするため",
-  learnWhenWhere: "いろんな価値観の人と話したり、SNSで情報を得たり",
-  workStyle: "時間と場所にとらわれない\n家族との時間が犠牲にならない",
-  workValues: "誰かの役に立っているという実感",
-  workIdealIncomePlace: "3000万、リモート",
-  residencePlace: "多拠点（下條、東京、京都、福岡とか）",
-  residenceEnvironment: "LDK・玄関・駐車場・庭が広い家",
-  marriageIdealRelation: "お互いに大切にし合える関係",
-  marriageThoughts: "結婚している、同居がよい",
-  childThoughts: "こどもがいる（1歳、2歳半）\n金銭と時間の余裕があればもう一人欲しい",
-  childValues: "子どもの意思や考え・本当にやりたいことを尊重すること",
-  oldAgeIdeal: "好きなタイミングで美味しいご飯を食べに行ったり、いい旅館に旅行できる",
-  oldAgePreparation: "運動や認知症予防に努める、貯金と資産形成",
-  nextAction: "転職先を見つける",
+  learnWant: "HCI",
+  learnReason: "事業活用",
+  learnWhenWhere: "世界の大学、研究論文",
+  workStyle: "海外で飛び回っている",
+  workValues: "やりがいを持てるか、強みを活かせるか",
+  workIdealIncomePlace: "フルリモート、海外、落ち着いた家",
+  residencePlace: "横浜",
+  residenceEnvironment: "広々とした自然を感じられる家、利便性もいい",
+  marriageIdealRelation: "仲良し支え合い、笑顔",
+  marriageThoughts: "結婚している",
+  childThoughts: "子供が2人欲しい",
+  childValues: "個性、のびのび",
+  oldAgeIdeal: "夫婦で世界一周したい、早めに再度ファイヤーし、夫婦の時間を増やしたい",
+  oldAgePreparation: "貯蓄、健康、投資",
+  nextAction: "体調を整えること、チャンスを信頼にすること",
 };
 
 const DEMOS: Record<DemoKey, DemoDataset> = {
@@ -109,8 +109,8 @@ const DEMOS: Record<DemoKey, DemoDataset> = {
   },
   life: {
     form: LIFE_FORM,
-    image: araiBoard,
-    driveUrl: "https://drive.google.com/file/d/1r4JCcnPdVvqDlezAS-ENHR83y8Jg0Rdx/view",
+    image: yukaLifeBoard,
+    driveUrl: "https://drive.google.com/file/d/1c2KwTad2cRf1QDviuZNIczu-wUE5VZpu/view",
   },
 };
 

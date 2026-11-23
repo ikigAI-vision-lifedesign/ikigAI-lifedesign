@@ -6,9 +6,15 @@ import ScrollingBanner from "../components/ScrollingBanner";
 import bottomBanner from "../assets/footer.webp";
 import ikigaiLogo from "../assets/ikigai-logo.png";
 import { theme } from "../theme";
+import { isDemoMode } from "../demo/demoData";
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
+
+  // 通常は言語選択へ。デモ時はログイン(パスコード)を飛ばして導入ページへ。
+  const handleStart = () => {
+    navigate(isDemoMode() ? "/intro" : "/language");
+  };
 
   return (
     <div
@@ -62,7 +68,7 @@ const HomePage: React.FC = () => {
         {/* CTA Button */}
         <button
           type="button"
-          onClick={() => navigate("/language")}
+          onClick={handleStart}
           style={{
             marginTop: "24px",
             padding: "16px 40px",
