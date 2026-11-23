@@ -6,14 +6,13 @@ import ScrollingBanner from "../components/ScrollingBanner";
 import bottomBanner from "../assets/footer.webp";
 import ikigaiLogo from "../assets/ikigai-logo.png";
 import { theme } from "../theme";
-import { isDemoMode } from "../demo/demoData";
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
-  // 通常は言語選択へ。デモ時はログイン(パスコード)を飛ばして導入ページへ。
+  // 通常もデモも言語選択へ（デモは言語選択ページで日本語のみ進める）。
   const handleStart = () => {
-    navigate(isDemoMode() ? "/intro" : "/language");
+    navigate("/language");
   };
 
   return (

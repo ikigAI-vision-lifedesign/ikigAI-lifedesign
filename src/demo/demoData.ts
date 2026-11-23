@@ -110,7 +110,7 @@ const DEMOS: Record<DemoKey, DemoDataset> = {
   life: {
     form: LIFE_FORM,
     image: yukaLifeBoard,
-    driveUrl: "https://drive.google.com/file/d/1c2KwTad2cRf1QDviuZNIczu-wUE5VZpu/view",
+    driveUrl: "https://drive.google.com/file/d/1-BS3Bs9WeTgytPe86Oa35PhABMRyDrKY/view",
   },
 };
 

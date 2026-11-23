@@ -3,6 +3,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { theme } from "../theme";
 import { useTranslation } from "react-i18next";
+import { isDemoMode } from "../demo/demoData";
 
 const languages = [
   { code: "ja", label: "日本語", flag: "https://flagcdn.com/w40/jp.png" },
@@ -26,6 +27,10 @@ const LanguageSelectPage: React.FC = () => {
   const navigate = useNavigate();
   const { i18n } = useTranslation();
 
+  // デモ中は日本語のみ進める（他言語はボタンを無効化）
+  const demo = isDemoMode();
+  const isJapanese = (langCode: string) => langCode === "ja" || langCode === "ja-hira";
+
   const resolveLanguage = (langCode: string) => {
     if (langCode === "ja-hira") return "hiragana";
     return langCode;
@@ -37,6 +42,9 @@ const LanguageSelectPage: React.FC = () => {
   };
 
   const handleSelect = async (langCode: string) => {
+    // デモ中は日本語以外は進めない（とりあえず日本語のみ対応）
+    if (demo && !isJapanese(langCode)) return;
+
     const actualLanguage = resolveLanguage(langCode);
 
     localStorage.setItem("selectedLanguage", actualLanguage);
@@ -45,7 +53,8 @@ const LanguageSelectPage: React.FC = () => {
     applyDocumentDirection(actualLanguage);
     await i18n.changeLanguage(actualLanguage);
 
-    navigate("/login");
+    // デモ中はログイン(パスコード)を飛ばして導入ページへ
+    navigate(demo ? "/intro" : "/login");
   };
 
   return (
@@ -101,41 +110,52 @@ const LanguageSelectPage: React.FC = () => {
         </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          {languages.map((lang) => (
-            <button
-              key={lang.code}
-              type="button"
-              onClick={() => handleSelect(lang.code)}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                padding: "14px 16px",
-                backgroundColor: theme.white,
-                color: theme.text,
-                border: `2px solid ${theme.primary}`,
-                borderRadius: "999px",
-                cursor: "pointer",
-                fontSize: "1rem",
-                fontWeight: 700,
-                textAlign: "left",
-              }}
-            >
-              <img
-                src={lang.flag}
-                alt={lang.label}
+          {languages.map((lang) => {
+            // デモ中は日本語以外を無効化
+            const disabled = demo && !isJapanese(lang.code);
+            return (
+              <button
+                key={lang.code}
+                type="button"
+                onClick={() => handleSelect(lang.code)}
+                disabled={disabled}
                 style={{
-                  width: "26px",
-                  height: "18px",
-                  objectFit: "cover",
-                  borderRadius: "3px",
-                  border: "1px solid #d9d9d9",
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  padding: "14px 16px",
+                  backgroundColor: theme.white,
+                  color: theme.text,
+                  border: `2px solid ${theme.primary}`,
+                  borderRadius: "999px",
+                  cursor: disabled ? "not-allowed" : "pointer",
+                  fontSize: "1rem",
+                  fontWeight: 700,
+                  textAlign: "left",
+                  opacity: disabled ? 0.4 : 1,
                 }}
-              />
-              <span style={{ flex: 1 }}>{lang.label}</span>
-            </button>
-          ))}
+              >
+                <img
+                  src={lang.flag}
+                  alt={lang.label}
+                  style={{
+                    width: "26px",
+                    height: "18px",
+                    objectFit: "cover",
+                    borderRadius: "3px",
+                    border: "1px solid #d9d9d9",
+                  }}
+                />
+                <span style={{ flex: 1 }}>{lang.label}</span>
+                {disabled && (
+                  <span style={{ fontSize: "0.72rem", color: theme.subText, fontWeight: 700 }}>
+                    デモ対象外
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
