@@ -7,7 +7,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import { enableDemo, disableDemo, currentDemoKey } from "./demo/demoData";
+import { enableDemo, disableDemo, currentDemoKey, isStaleDemo } from "./demo/demoData";
 import LanguageSelectPage from "./pages/LanguageSelectPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -48,6 +48,11 @@ const DemoBootstrap: React.FC = () => {
       enableDemo("vision");
       navigate("/", { replace: true });
     } else if (demo === "0") {
+      disableDemo();
+      navigate("/", { replace: true });
+    } else if (isStaleDemo()) {
+      // ?demo= 無しでアクセス & このタブはデモ主でない
+      // ＝過去のデモの残骸。本番URLがデモ化しないよう痕跡を消す。
       disableDemo();
       navigate("/", { replace: true });
     }

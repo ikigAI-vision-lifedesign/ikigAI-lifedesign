@@ -16,6 +16,9 @@ import yukaBoard from "../assets/demo/yuka-board.webp";
 import yukaLifeBoard from "../assets/demo/yuka-life-board.webp";
 
 export const DEMO_FLAG_KEY = "vb_demo";
+// タブ単位のデモ所有マーカー（sessionStorage）。タブを閉じると消える。
+// これが無いのに localStorage にデモ痕跡が残っている＝「過去の残骸」なので本番に戻す。
+const SESSION_FLAG_KEY = "vb_demo_session";
 
 const STORAGE_KEY = "visionBoardFormData";
 const RESULT_IMAGE_KEY = "visionBoardGeneratedImageUrl";
@@ -142,6 +145,8 @@ export function enableDemo(key: DemoKey = "vision"): void {
   try {
     const d = DEMOS[key];
     localStorage.setItem(DEMO_FLAG_KEY, key);
+    // このタブがデモ主であることを記録（本番URLへ戻ったとき残骸と区別するため）
+    try { sessionStorage.setItem(SESSION_FLAG_KEY, key); } catch (e) { /* noop */ }
     localStorage.setItem("selectedLanguage", "ja");
     localStorage.setItem(STORAGE_KEY, JSON.stringify(d.form));
     // ログイン（パスコード）をスキップするためのダミートークン
@@ -157,12 +162,33 @@ export function enableDemo(key: DemoKey = "vision"): void {
   }
 }
 
-// デモ解除：フラグとダミートークンを消す
+// デモ解除：デモがlocalStorageに流し込んだ痕跡をすべて消して本番状態に戻す。
 export function disableDemo(): void {
   try {
     localStorage.removeItem(DEMO_FLAG_KEY);
     localStorage.removeItem("vb_token");
+    // デモが書き込んだ回答データ・結果画像・生成IDも除去（本番に残さない）
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(RESULT_IMAGE_KEY);
+    localStorage.removeItem(RESULT_DRIVE_URL_KEY);
+    localStorage.removeItem(RESULT_GEN_ID_KEY);
+    localStorage.removeItem(GEN_ID_KEY);
   } catch (e) {
     /* noop */
+  }
+  try { sessionStorage.removeItem(SESSION_FLAG_KEY); } catch (e) { /* noop */ }
+}
+
+// 「過去のデモの残骸」判定：
+// localStorage にデモ痕跡があるのに、このタブがデモ主(sessionStorage)でない状態。
+// ＝デモリンクを踏んでいないのにデモ状態、という本番URLの誤作動ケース。
+export function isStaleDemo(): boolean {
+  try {
+    return (
+      localStorage.getItem(DEMO_FLAG_KEY) !== null &&
+      sessionStorage.getItem(SESSION_FLAG_KEY) === null
+    );
+  } catch (e) {
+    return false;
   }
 }
