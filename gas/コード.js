@@ -19,9 +19,12 @@
 
 // デプロイ確認用バージョン。コードを更新してデプロイするたびに日付や番号を上げる。
 // → ?action=health で現在デプロイ中の版が確認できる（例: 2026-10-17-1）。
-var BACKEND_VERSION = "2026-10-23-1";
+var BACKEND_VERSION = "2026-12-02-1";
 
-var GEMINI_MODEL = "gemini-3.1-flash-image-preview";
+// Developer API（generativelanguage.googleapis.com）での正式モデルコードは
+// サフィックス無しの "gemini-3.1-flash-image"（stable）。
+// 旧 "-preview" は Vertex 側の識別子で、この面では 404 になり生成が全滅する。
+var GEMINI_MODEL = "gemini-3.1-flash-image";
 var GEMINI_API_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent";
 
